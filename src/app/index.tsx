@@ -16,20 +16,30 @@ import { PagerDots } from '@/components/onboarding/PagerDots';
 import { AppText, BrandMark, Button, FadeIn } from '@/components/ui';
 import { BRAND } from '@/constants/brand';
 import { ONBOARDING_STEPS, type OnboardingStep } from '@/constants/onboarding';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { gradients, layout, spacing } from '@/theme';
 
-/** Welcome / onboarding. Completion is not persisted yet: that arrives with authentication. */
+/**
+ * Welcome / onboarding, shown to signed-out users until they finish it once.
+ * Afterwards the root layout hides it and signed-out users land on Login.
+ */
 export default function WelcomeScreen() {
   const { width } = useWindowDimensions();
   const listRef = useRef<FlatList<OnboardingStep>>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const isLast = activeIndex === ONBOARDING_STEPS.length - 1;
+  const { status, completeOnboarding } = useAuth();
 
-  const enterApp = () => router.replace('/home');
+  const leaveOnboarding = (destination: '/register' | '/login') => {
+    void completeOnboarding();
+    router.push(destination);
+  };
+
+  if (status === 'loading') return <LinearGradient colors={gradients.soft} style={styles.fill} />;
 
   const handleNext = () => {
     if (isLast) {
-      enterApp();
+      leaveOnboarding('/register');
       return;
     }
     const nextIndex = activeIndex + 1;
@@ -74,7 +84,12 @@ export default function WelcomeScreen() {
             onPress={handleNext}
             fullWidth
           />
-          <Button label="Skip for now" variant="ghost" onPress={enterApp} fullWidth />
+          <Button
+            label="I already have an account"
+            variant="ghost"
+            onPress={() => leaveOnboarding('/login')}
+            fullWidth
+          />
         </View>
       </SafeAreaView>
     </LinearGradient>

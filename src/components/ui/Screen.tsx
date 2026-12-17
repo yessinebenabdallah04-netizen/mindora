@@ -10,12 +10,14 @@ type ScreenProps = {
   title?: string;
   subtitle?: string;
   children: ReactNode;
+  /** Rendered above the title, e.g. a back button. */
+  leading?: ReactNode;
   /** Content pinned under the scroll area, e.g. a composer. */
   footer?: ReactNode;
 };
 
 /** Standard tab screen: safe area, optional header, scrolling content with consistent spacing. */
-export function Screen({ title, subtitle, children, footer }: ScreenProps) {
+export function Screen({ title, subtitle, leading, children, footer }: ScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
@@ -23,6 +25,7 @@ export function Screen({ title, subtitle, children, footer }: ScreenProps) {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
+        {leading}
         {title ? (
           <View style={styles.header}>
             <AppText variant="title" accessibilityRole="header">

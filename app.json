@@ -25,7 +25,10 @@
       "expo-router",
       "expo-status-bar",
       "expo-sqlite",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store",
+      "expo-splash-screen",
+      "expo-asset"
     ],
     "scheme": "mindora",
     "experiments": {

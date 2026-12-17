@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Platform, type StyleProp, type ViewStyle } from 'react-native';
 
 import { motion } from '@/theme';
@@ -12,7 +12,8 @@ type FadeInProps = {
 
 /** Lightweight entrance animation (opacity + small rise). Skipped when Reduce Motion is on. */
 export function FadeIn({ children, index = 0, style }: FadeInProps) {
-  const progress = useRef(new Animated.Value(0)).current;
+  // Lazily created once; state (not a ref) so reading it during render is allowed.
+  const [progress] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     // Start right away so content never waits on the async accessibility query.

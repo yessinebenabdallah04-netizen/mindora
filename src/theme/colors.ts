@@ -25,6 +25,8 @@ export const colors = {
   successSoft: '#E5F5EF',
   warning: '#C98A1B',
   warningSoft: '#FBF2E1',
+  danger: '#B4363C',
+  dangerSoft: '#FBEBEC',
 } as const;
 
 export const gradients = {
